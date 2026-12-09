@@ -10,7 +10,304 @@
 
 */
 
+/* Страница */
 .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 8vw, 80px);
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: clamp(40px, 8vw, 100px);
+  color: var(--text-color);
+  font-family: var(--main-font), Arial, sans-serif;
+  font-variation-settings: "wght" var(--text-weight);
+  background-image: var(--page-background);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Общая резиновая ширина для шапки, карточек и подвала */
+.container {
+  inline-size: var(--block-width);
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vw, 30px);
+  text-align: center;
+}
+
+.header__logo {
+  font-family: var(--accent-font), "Courier New", monospace;
+  font-size: clamp(2rem, 1rem + 7vw, 5.5rem);
+  line-height: 1;
+}
+
+.header__title {
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+  font-variation-settings: "wght" var(--title-weight);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Список карточек */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 6vw, 60px);
+}
+
+/* Карточка */
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border-color);
+  background-color: var(--card-background);
+}
+
+.card__title {
+  padding: clamp(14px, 3vw, 24px) clamp(16px, 4vw, 30px);
+  border-block-end: 2px solid var(--border-color);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-variation-settings: "wght" var(--title-weight);
+  line-height: 1.2;
+}
+
+/* Обёртка для картинки и лейбла */
+.card__media {
+  position: relative;
+  overflow: hidden;
+  border-block-end: 2px solid var(--border-color);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Фильтры: у каждой картинки свой */
+.card__image_filter_sepia {
+  filter: sepia(0.8);
+}
+
+.card__image_filter_grayscale {
+  filter: grayscale(1);
+}
+
+.card__image_filter_blur {
+  filter: blur(3px);
+}
+
+.card__image_filter_contrast {
+  filter: contrast(1.8);
+}
+
+.card__image_filter_saturate {
+  filter: saturate(2.5);
+}
+
+.card__image_filter_hue-rotate {
+  filter: hue-rotate(150deg);
+}
+
+.card__image_filter_brightness {
+  filter: brightness(0.5);
+}
+
+.card__image_filter_vivid {
+  filter: saturate(1.6) contrast(1.2) brightness(1.2);
+}
+
+/* Лейбл поверх картинки */
+.card__label {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(16px, 4vw, 30px);
+  padding-inline: clamp(16px, 4vw, 30px);
+  color: var(--label-color);
+  font-family: var(--accent-font), "Courier New", monospace;
+  font-size: clamp(1.5rem, 1rem + 3.5vw, 3.5rem);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    -2px -2px 0 var(--label-stroke-color),
+    2px -2px 0 var(--label-stroke-color),
+    -2px 2px 0 var(--label-stroke-color),
+    2px 2px 0 var(--label-stroke-color);
+  opacity: 0.85;
+  mix-blend-mode: hard-light;
+}
+
+/* Обводка текста, если браузер её умеет; иначе остаётся text-shadow */
+@supports (-webkit-text-stroke: 2px black) or (text-stroke: 2px black) {
+  .card__label {
+    -webkit-text-stroke: 2px var(--label-stroke-color);
+    text-stroke: 2px var(--label-stroke-color);
+    text-shadow: none;
+  }
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 24px);
+  padding: clamp(16px, 4vw, 30px);
+}
+
+.card__text {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+  line-height: 1.4;
+}
+
+/* Кнопки лайка: высота выравнивается растягиванием во flex */
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.card__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 2px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.card__like-button {
+  min-inline-size: 9em;
+}
+
+/* Кнопки Like, «Сохранить на память», «ОК» */
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 16px);
+  overflow: hidden;
+  padding: 14px 18px;
+  border: 2px solid var(--border-color);
+  background-color: var(--button-background);
+  color: var(--button-text-color);
+  font-family: var(--accent-font), "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Белая заливка, которая выезжает слева направо */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--button-hover-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* Текст и иконка меняют цвет за счёт блендинга */
+.button__text,
+.button__icon {
+  position: relative;
+  mix-blend-mode: difference;
+}
+
+.button__icon {
+  flex-shrink: 0;
+  inline-size: clamp(24px, 5vw, 39px);
+  block-size: clamp(24px, 5vw, 39px);
+  fill: currentColor;
+}
+
+/* Подвал */
+.footer__button {
+  inline-size: 100%;
+  padding: clamp(14px, 3vw, 20px);
+  font-size: clamp(0.75rem, 0.6rem + 0.8vw, 1.125rem);
+}
+
+/* Модальное окно */
+.dialog {
+  display: none;
+  gap: clamp(16px, 4vw, 30px);
+  inline-size: var(--block-width);
+  padding: clamp(20px, 5vw, 40px);
+  border: 2px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-color);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.dialog::backdrop {
+  background-color: var(--backdrop-color);
+}
+
+.dialog__icon {
+  inline-size: clamp(60px, 15vw, 100px);
+  block-size: clamp(60px, 15vw, 100px);
+  fill: currentColor;
+}
+
+.dialog__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 24px);
+}
+
+.dialog__text {
+  font-family: var(--accent-font), "Courier New", monospace;
+  font-size: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.dialog__button {
+  min-inline-size: 6em;
+}
+
+/* Мобильная версия: всё остальное уже резиновое */
+@media (width <= 375px) {
+  .dialog[open] {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .dialog__form {
+    align-items: center;
+  }
 }

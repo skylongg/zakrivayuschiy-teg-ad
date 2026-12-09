@@ -1,1 +1,34 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+
+:root {
+  /* шрифты */
+  --main-font: "Inter";
+  --accent-font: "PressStart2P";
+  --text-weight: 400;
+  --title-weight: 700;
+
+  /* фон страницы: сетка из полосок и затемнение к низу */
+  --page-background:
+    repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
+    linear-gradient(to bottom, #e7e7e7 0.01%, #1a1a1a 100%);
+
+  /* цвета */
+  --text-color: #000;
+  --border-color: #000;
+  --card-background: #fff;
+  --button-background: #000;
+  --button-text-color: #fff;
+  --button-hover-color: #fff;
+  --accent-color: #f00;
+  --label-color: #fff;
+  --label-stroke-color: #000;
+  --backdrop-color: rgb(0 0 0 / 0.75);
+
+  /* цвета анимации сердца */
+  --contour-color: #000;
+  --animation-fill-color: #f00;
+
+  /* резиновая ширина блоков */
+  --block-width: clamp(288px, calc(100% - 32px), 700px);
+}
